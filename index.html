@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKI lớp 7 THĐ – Ôn tập Tin học Trắc nghiệm &amp; Tự luận</title>
+  <title>Đề cương Địa lí 7 (2026 - 2027) – Trắc nghiệm &amp; Tự luận</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -108,9 +108,9 @@
       <div class="text-center max-w-2xl mx-auto">
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-xs font-semibold tracking-wider uppercase mb-2.5 shadow-sm">
           <span>📱</span>
-          <span id="badgeText">LUYỆN TẬP • TIN HỌC</span>
+          <span id="badgeText">LUYỆN TẬP • CÔNG NGHỆ</span>
         </div>
-        <h1 id="mainTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-1.5 drop-shadow-sm">HKI lớp 7 THĐ</h1>
+        <h1 id="mainTitle" class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-1.5 drop-shadow-sm">Ôn tập Công nghệ lớp 7</h1>
         <p id="subTitle" class="text-sky-50 text-xs sm:text-base font-normal opacity-95">Trung Tâm Tin học Long Vân</p>
       </div>
     </div>
@@ -122,15 +122,15 @@
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
       <div class="grid grid-cols-3 gap-2.5 sm:gap-4 lg:w-[520px]">
         <div class="stat-card bg-white rounded-2xl px-4 py-3 text-center border border-slate-100">
-          <div id="statMcqCount" class="text-xl sm:text-2xl font-extrabold text-blue-600">40</div>
+          <div id="statMcqCount" class="text-xl sm:text-2xl font-extrabold text-blue-600">16</div>
           <div class="text-[11px] sm:text-xs font-medium text-slate-500">Câu trắc nghiệm</div>
         </div>
         <div class="stat-card bg-white rounded-2xl px-4 py-3 text-center border border-slate-100">
-          <div id="statEssayCount" class="text-xl sm:text-2xl font-extrabold text-sky-600">8</div>
+          <div id="statEssayCount" class="text-xl sm:text-2xl font-extrabold text-sky-600">6</div>
           <div class="text-[11px] sm:text-xs font-medium text-slate-500">Câu tự luận</div>
         </div>
         <div class="stat-card bg-white rounded-2xl px-4 py-3 text-center border border-slate-100">
-          <div id="statProgressCount" class="text-xl sm:text-2xl font-extrabold text-emerald-600">0/40</div>
+          <div id="statProgressCount" class="text-xl sm:text-2xl font-extrabold text-emerald-600">0/16</div>
           <div id="statProgressLabel" class="text-[11px] sm:text-xs font-medium text-slate-500">Đã trả lời</div>
         </div>
       </div>
@@ -210,10 +210,10 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
         <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 font-medium">
           <span>📱</span>
-          <span id="subHeaderInfo">HKI lớp 7 THĐ • Đã làm: 0/40</span>
+          <span id="subHeaderInfo">Ôn tập Công nghệ lớp 7 • Đã làm: 0/25</span>
         </div>
         <span id="mcqPointsBadge" class="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
-          40 câu • 10 điểm
+          25 câu • 10 điểm
         </span>
       </div>
 
@@ -228,7 +228,7 @@
               Điểm của em: 0 / 10 điểm
             </h3>
             <p id="resultFeedbackText" class="text-sm text-slate-600 mt-0.5">
-              Em đã trả lời đúng 0/40 câu hỏi.
+              Em đã trả lời đúng 0/25 câu hỏi.
             </p>
           </div>
           <button onclick="resetMcqQuiz()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-blue-700 font-bold text-sm border border-blue-200 shadow-sm transition">
@@ -264,7 +264,7 @@
           <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5">
             <div class="flex items-center justify-between mb-3.5">
               <h2 class="text-sm sm:text-base font-bold text-slate-800">Danh sách câu hỏi</h2>
-              <span id="navAnsweredSummary" class="text-xs font-semibold text-slate-500">0/40 đã chọn</span>
+              <span id="navAnsweredSummary" class="text-xs font-semibold text-slate-500">0/25 đã chọn</span>
             </div>
 
             <!-- Lưới ô số câu hỏi -->
@@ -435,491 +435,219 @@
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    const STORAGE_KEY = "longvan_tin4_kdi2_quiz_v1";
+    const STORAGE_KEY = "longvan_dialy7_quiz_v2";
     const STUDENT_NAME_KEY = "longvan_quiz_student_name";
 
     const DEFAULT_QUIZ_DATA = {
-            "badge": "LUYỆN TẬP • TIN HỌC",
-            "title": "HKI lớp 7 THĐ",
-            "subtitle": "Trung Tâm Tin học Long Vân",
-            "durationMinutes": 60,
-            "mcq": [
-                  {
-                        "question": "Trong bảng tính, giao điểm của một hàng và một cột được gọi là gì?",
-                        "options": [
-                              "Trang tính",
-                              "Ô tính",
-                              "Bảng dữ liệu",
-                              "Tệp dữ liệu"
-                        ],
-                        "answer": 1,
-                        "explanation": "Đáp án đúng là B: Ô tính"
-                  },
-                  {
-                        "question": "Khi tham gia mạng xã hội, hành vi nào sau đây là phù hợp?",
-                        "options": [
-                              "Đăng thông tin chưa kiểm chứng.",
-                              "Bình luận xúc phạm người khác.",
-                              "Chia sẻ thông tin cá nhân của người khác.",
-                              "Giao tiếp lịch sự và tôn trọng mọi người."
-                        ],
-                        "answer": 3,
-                        "explanation": "Đáp án đúng là D: Giao tiếp lịch sự và tôn trọng mọi người."
-                  },
-                  {
-                        "question": "Phần mềm nào sau đây là phần mềm hệ điều hành?",
-                        "options": [
-                              "Microsoft Word",
-                              "Paint",
-                              "Windows",
-                              "PowerPoint"
-                        ],
-                        "answer": 2,
-                        "explanation": "Đáp án đúng là C: Windows"
-                  },
-                  {
-                        "question": "Công thức trong bảng tính thường bắt đầu bằng kí hiệu nào?",
-                        "options": [
-                              "=",
-                              "#",
-                              "+",
-                              "–"
-                        ],
-                        "answer": 0,
-                        "explanation": "Đáp án đúng là A: ="
-                  },
-                  {
-                        "question": "Khi nhận được thông tin chưa rõ nguồn gốc trên mạng, em nên làm gì?",
-                        "options": [
-                              "Chia sẻ ngay cho bạn bè.",
-                              "Tin tưởng tuyệt đối.",
-                              "Kiểm tra nguồn tin trước khi chia sẻ.",
-                              "Bình luận ngay lập tức."
-                        ],
-                        "answer": 2,
-                        "explanation": "Đáp án đúng là C: Kiểm tra nguồn tin trước khi chia sẻ."
-                  },
-                  {
-                        "question": "Thiết bị nào sau đây là thiết bị vào của máy tính?",
-                        "options": [
-                              "Loa",
-                              "Bàn phím",
-                              "Màn hình",
-                              "Máy in"
-                        ],
-                        "answer": 1,
-                        "explanation": "Đáp án đúng là B: Bàn phím"
-                  },
-                  {
-                        "question": "Phần mềm nào thường được sử dụng để tạo bảng tính?",
-                        "options": [
-                              "Paint",
-                              "WordPad",
-                              "Windows Explorer",
-                              "Microsoft Excel"
-                        ],
-                        "answer": 3,
-                        "explanation": "Đáp án đúng là D: Microsoft Excel"
-                  },
-                  {
-                        "question": "Địa chỉ thư điện tử thường có kí tự nào?",
-                        "options": [
-                              "@",
-                              "#",
-                              "%",
-                              "&"
-                        ],
-                        "answer": 0,
-                        "explanation": "Đáp án đúng là A: @"
-                  },
-                  {
-                        "question": "Công thức =A1+B1 có ý nghĩa gì?",
-                        "options": [
-                              "Nhân giá trị ô A1 với B1.",
-                              "Chia giá trị ô A1 cho B1.",
-                              "Cộng giá trị ô A1 với B1.",
-                              "Trừ giá trị ô B1 khỏi A1."
-                        ],
-                        "answer": 2,
-                        "explanation": "Đáp án đúng là C: Cộng giá trị ô A1 với B1."
-                  },
-                  {
-                        "question": "Mạng xã hội là gì?",
-                        "options": [
-                              "Thiết bị lưu trữ dữ liệu.",
-                              "Nền tảng trực tuyến giúp người dùng kết nối và trao đổi thông tin.",
-                              "Hệ điều hành máy tính.",
-                              "Phần mềm chỉ dùng để tính toán."
-                        ],
-                        "answer": 1,
-                        "explanation": "Đáp án đúng là B: Nền tảng trực tuyến giúp người dùng kết nối và trao đổi thông tin."
-                  },
-                  {
-                        "question": "Hành vi nào có thể gây ảnh hưởng xấu đến người khác trên mạng?",
-                        "options": [
-                              "Chia sẻ kiến thức học tập.",
-                              "Gửi lời chúc mừng.",
-                              "Trao đổi bài học.",
-                              "Đăng bài xúc phạm người khác."
-                        ],
-                        "answer": 3,
-                        "explanation": "Đáp án đúng là D: Đăng bài xúc phạm người khác."
-                  },
-                  {
-                        "question": "Nếu ô A1 chứa số 5, ô B1 chứa số 3, công thức =A1*B1 cho kết quả là:",
-                        "options": [
-                              "15",
-                              "8",
-                              "2",
-                              "53"
-                        ],
-                        "answer": 0,
-                        "explanation": "Đáp án đúng là A: 15"
-                  },
-                  {
-                        "question": "Thiết bị nào vừa có chức năng nhập dữ liệu, vừa có chức năng xuất dữ liệu?",
-                        "options": [
-                              "Máy in",
-                              "Loa",
-                              "Màn hình cảm ứng",
-                              "Bàn phím"
-                        ],
-                        "answer": 2,
-                        "explanation": "Đáp án đúng là C: Màn hình cảm ứng"
-                  },
-                  {
-                        "question": "Việc nào sau đây giúp bảo vệ thông tin cá nhân?",
-                        "options": [
-                              "Công khai mật khẩu.",
-                              "Sử dụng mật khẩu an toàn và không tiết lộ cho người khác.",
-                              "Chia sẻ số điện thoại cho mọi người.",
-                              "Đăng công khai địa chỉ nhà."
-                        ],
-                        "answer": 1,
-                        "explanation": "Đáp án đúng là B: Sử dụng mật khẩu an toàn và không tiết lộ cho người khác."
-                  },
-                  {
-                        "question": "Ưu điểm của việc sử dụng công thức trong bảng tính là gì?",
-                        "options": [
-                              "Không thể thay đổi dữ liệu.",
-                              "Không cần lưu tệp.",
-                              "Chỉ tính được phép cộng.",
-                              "Tính toán tự động khi dữ liệu thay đổi."
-                        ],
-                        "answer": 3,
-                        "explanation": "Đáp án đúng là D: Tính toán tự động khi dữ liệu thay đổi."
-                  },
-                  {
-                        "question": "Đâu là một mạng xã hội phổ biến?",
-                        "options": [
-                              "Facebook",
-                              "Microsoft Excel",
-                              "Windows",
-                              "Paint"
-                        ],
-                        "answer": 0,
-                        "explanation": "Đáp án đúng là A: Facebook"
-                  },
-                  {
-                        "question": "Tệp dữ liệu được lưu trên máy tính nhằm mục đích gì?",
-                        "options": [
-                              "Làm máy tính hoạt động chậm hơn.",
-                              "Thay thế thiết bị phần cứng.",
-                              "Lưu trữ thông tin để sử dụng khi cần.",
-                              "Làm tăng kích thước màn hình."
-                        ],
-                        "answer": 2,
-                        "explanation": "Đáp án đúng là C: Lưu trữ thông tin để sử dụng khi cần."
-                  },
-                  {
-                        "question": "Khi sử dụng Internet, người dùng có thể trao đổi thông tin bằng cách nào?",
-                        "options": [
-                              "Gửi thư điện tử.",
-                              "Nhắn tin trực tuyến.",
-                              "Tham gia diễn đàn.",
-                              "Cả A, B và C."
-                        ],
-                        "answer": 3,
-                        "explanation": "Đáp án đúng là D: Cả A, B và C."
-                  },
-                  {
-                        "question": "Địa chỉ ô nào sau đây là đúng?",
-                        "options": [
-                              "5A",
-                              "AA",
-                              "A5",
-                              "5"
-                        ],
-                        "answer": 2,
-                        "explanation": "Đáp án đúng là C: A5"
-                  },
-                  {
-                        "question": "Khi sao chép công thức =A1+B1 từ ô C1 xuống ô C2, công thức thường thay đổi thành:",
-                        "options": [
-                              "=A2+B2",
-                              "=A1+B1",
-                              "=C1+C2",
-                              "=B1+C1"
-                        ],
-                        "answer": 0,
-                        "explanation": "Đáp án đúng là A: =A2+B2"
-                  },
-                  {
-                        "question": "Phần mềm ứng dụng được sử dụng để làm gì?",
-                        "options": [
-                              "Điều khiển mọi hoạt động của máy tính.",
-                              "Hỗ trợ người dùng thực hiện công việc cụ thể.",
-                              "Quản lí phần cứng máy tính.",
-                              "Thay thế hoàn toàn hệ điều hành."
-                        ],
-                        "answer": 1,
-                        "explanation": "Đáp án đúng là B: Hỗ trợ người dùng thực hiện công việc cụ thể."
-                  },
-                  {
-                        "question": "Hành vi nào sau đây vi phạm quyền riêng tư?",
-                        "options": [
-                              "Xin phép trước khi đăng ảnh người khác.",
-                              "Gửi email học tập.",
-                              "Chia sẻ bài viết công khai.",
-                              "Đăng thông tin cá nhân của người khác khi chưa được phép."
-                        ],
-                        "answer": 3,
-                        "explanation": "Đáp án đúng là D: Đăng thông tin cá nhân của người khác khi chưa được phép."
-                  },
-                  {
-                        "question": "Công cụ nào thường được sử dụng để trao đổi thông tin trực tuyến?",
-                        "options": [
-                              "Máy quét",
-                              "Máy in",
-                              "Email",
-                              "Bàn phím"
-                        ],
-                        "answer": 2,
-                        "explanation": "Đáp án đúng là C: Email"
-                  },
-                  {
-                        "question": "Đâu là cách tổ chức dữ liệu hợp lí trên máy tính?",
-                        "options": [
-                              "Phân loại tệp vào các thư mục phù hợp.",
-                              "Lưu tất cả tệp vào một thư mục duy nhất.",
-                              "Đặt tên tệp không liên quan đến nội dung.",
-                              "Xóa tất cả thư mục sau khi sử dụng."
-                        ],
-                        "answer": 0,
-                        "explanation": "Đáp án đúng là A: Phân loại tệp vào các thư mục phù hợp."
-                  },
-                  {
-                        "question": "Hệ điều hành có chức năng nào sau đây?",
-                        "options": [
-                              "Chỉ dùng để nghe nhạc.",
-                              "Chỉ dùng để tạo bài trình chiếu.",
-                              "Chỉ dùng để kết nối Internet.",
-                              "Quản lí và điều phối hoạt động của máy tính."
-                        ],
-                        "answer": 3,
-                        "explanation": "Đáp án đúng là D: Quản lí và điều phối hoạt động của máy tính."
-                  },
-                  {
-                        "question": "Người dùng có thể sử dụng mạng xã hội để làm gì?",
-                        "options": [
-                              "Chỉ để lưu dữ liệu trong máy tính.",
-                              "Chia sẻ thông tin và kết nối với mọi người.",
-                              "Chỉ để cài đặt hệ điều hành.",
-                              "Thay thế hoàn toàn Internet."
-                        ],
-                        "answer": 1,
-                        "explanation": "Đáp án đúng là B: Chia sẻ thông tin và kết nối với mọi người."
-                  },
-                  {
-                        "question": "Phần mềm nào sau đây dùng để tạo và chỉnh sửa văn bản?",
-                        "options": [
-                              "Windows",
-                              "BIOS",
-                              "Microsoft Word",
-                              "Phần mềm diệt virus"
-                        ],
-                        "answer": 2,
-                        "explanation": "Đáp án đúng là C: Microsoft Word"
-                  },
-                  {
-                        "question": "Khi phát hiện tài khoản giả mạo mình, em nên làm gì?",
-                        "options": [
-                              "Báo cáo tài khoản giả mạo và thông báo cho người đáng tin cậy.",
-                              "Cung cấp mật khẩu cho tài khoản đó.",
-                              "Chia sẻ thông tin cá nhân cho tài khoản.",
-                              "Không cần quan tâm."
-                        ],
-                        "answer": 0,
-                        "explanation": "Đáp án đúng là A: Báo cáo tài khoản giả mạo và thông báo cho người đáng tin cậy."
-                  },
-                  {
-                        "question": "Thiết bị nào sau đây thuộc nhóm thiết bị xuất của máy tính?",
-                        "options": [
-                              "Chuột",
-                              "Bàn phím",
-                              "Máy quét",
-                              "Máy in"
-                        ],
-                        "answer": 3,
-                        "explanation": "Đáp án đúng là D: Máy in"
-                  },
-                  {
-                        "question": "Trong bảng tính, cột được kí hiệu bằng gì?",
-                        "options": [
-                              "Chữ cái A, B, C,...",
-                              "Các số 1, 2, 3,...",
-                              "Các kí hiệu +, –, ×,...",
-                              "Các chữ cái và số bất kì."
-                        ],
-                        "answer": 0,
-                        "explanation": "Đáp án đúng là A: Chữ cái A, B, C,..."
-                  },
-                  {
-                        "question": "Một ô tính có địa chỉ B3 cho biết điều gì?",
-                        "options": [
-                              "Ô nằm ở hàng B, cột 3.",
-                              "Ô nằm ở cột B, hàng 3.",
-                              "Ô nằm ở hàng 3, cột 3.",
-                              "Ô nằm ở cột 3, hàng B."
-                        ],
-                        "answer": 1,
-                        "explanation": "Đáp án đúng là B: Ô nằm ở cột B, hàng 3."
-                  },
-                  {
-                        "question": "Trong phần mềm bảng tính, công thức =A1-B1 thực hiện phép tính nào?",
-                        "options": [
-                              "Nhân hai giá trị.",
-                              "Chia hai giá trị.",
-                              "Trừ giá trị ô B1 khỏi giá trị ô A1.",
-                              "Cộng hai giá trị."
-                        ],
-                        "answer": 2,
-                        "explanation": "Đáp án đúng là C: Trừ giá trị ô B1 khỏi giá trị ô A1."
-                  },
-                  {
-                        "question": "Nếu ô A1 có giá trị 10, ô B1 có giá trị 5, công thức =A1/B1 cho kết quả là:",
-                        "options": [
-                              "50",
-                              "15",
-                              "5",
-                              "2"
-                        ],
-                        "answer": 3,
-                        "explanation": "Đáp án đúng là D: 2"
-                  },
-                  {
-                        "question": "Khi muốn thay đổi nội dung của một ô tính, em cần làm gì?",
-                        "options": [
-                              "Chọn ô tính và nhập nội dung mới.",
-                              "Tắt phần mềm bảng tính.",
-                              "Xóa toàn bộ trang tính.",
-                              "Khởi động lại máy tính."
-                        ],
-                        "answer": 0,
-                        "explanation": "Đáp án đúng là A: Chọn ô tính và nhập nội dung mới."
-                  },
-                  {
-                        "question": "Khi nhận được đường liên kết lạ từ người không quen biết, em nên làm gì?",
-                        "options": [
-                              "Nhấn vào ngay để xem nội dung.",
-                              "Chuyển tiếp đường liên kết cho bạn bè.",
-                              "Không tùy tiện nhấn vào và kiểm tra độ tin cậy của đường liên kết.",
-                              "Cung cấp mật khẩu để truy cập."
-                        ],
-                        "answer": 2,
-                        "explanation": "Đáp án đúng là C: Không tùy tiện nhấn vào và kiểm tra độ tin cậy của đường liên kết."
-                  },
-                  {
-                        "question": "Việc nào sau đây thể hiện ứng xử có văn hóa trên mạng xã hội?",
-                        "options": [
-                              "Sử dụng lời lẽ thô tục khi tranh luận.",
-                              "Tôn trọng ý kiến của người khác và giao tiếp lịch sự.",
-                              "Chế giễu người có ý kiến khác mình.",
-                              "Chia sẻ hình ảnh riêng tư của người khác."
-                        ],
-                        "answer": 1,
-                        "explanation": "Đáp án đúng là B: Tôn trọng ý kiến của người khác và giao tiếp lịch sự."
-                  },
-                  {
-                        "question": "Khi sử dụng máy tính ở nơi công cộng, em nên làm gì để bảo vệ dữ liệu cá nhân?",
-                        "options": [
-                              "Lưu mật khẩu trên máy tính.",
-                              "Để tài khoản đăng nhập sau khi sử dụng.",
-                              "Chia sẻ tài khoản cho người khác.",
-                              "Đăng xuất tài khoản sau khi sử dụng."
-                        ],
-                        "answer": 3,
-                        "explanation": "Đáp án đúng là D: Đăng xuất tài khoản sau khi sử dụng."
-                  },
-                  {
-                        "question": "Hành động nào sau đây giúp phòng tránh nguy cơ bị lừa đảo trên mạng?",
-                        "options": [
-                              "Cảnh giác với những lời mời nhận quà có yêu cầu cung cấp thông tin cá nhân.",
-                              "Tin tưởng tất cả thông báo trúng thưởng.",
-                              "Cung cấp mã xác thực cho người lạ.",
-                              "Nhấn vào mọi đường liên kết được gửi đến."
-                        ],
-                        "answer": 0,
-                        "explanation": "Đáp án đúng là A: Cảnh giác với những lời mời nhận quà có yêu cầu cung cấp thông tin cá nhân."
-                  },
-                  {
-                        "question": "Trong bảng tính, nếu dữ liệu ở ô A1 thay đổi thì kết quả của công thức =A1+B1 sẽ như thế nào?",
-                        "options": [
-                              "Không thay đổi.",
-                              "Công thức tự động bị xóa.",
-                              "Kết quả được tự động tính toán lại.",
-                              "Trang tính bị đóng."
-                        ],
-                        "answer": 2,
-                        "explanation": "Đáp án đúng là C: Kết quả được tự động tính toán lại."
-                  },
-                  {
-                        "question": "Để gửi thư điện tử cho người khác, thông tin nào sau đây là cần thiết?",
-                        "options": [
-                              "Địa chỉ nhà của người nhận.",
-                              "Địa chỉ thư điện tử của người nhận.",
-                              "Số căn cước công dân của người nhận.",
-                              "Mật khẩu tài khoản của người nhận."
-                        ],
-                        "answer": 1,
-                        "explanation": "Đáp án đúng là B: Địa chỉ thư điện tử của người nhận."
-                  }
-            ],
-            "essay": [
-                  {
-                        "question": "Trong một nhóm học tập trực tuyến, có thành viên đăng bình luận tiêu cực gây tranh cãi. Em sẽ xử lý thế nào để giữ môi trường học tập văn minh?",
-                        "sampleAnswer": "- Nhắc nhở bạn bằng lời lẽ lịch sự, không công kích.\n- Báo cho quản trị nhóm (quản lý lớp, cán sự) nếu tình trạng tiếp diễn.\n- Giữ bình tĩnh, không đáp trả bằng lời lẽ tương tự.\n- Gợi ý chuyển cuộc trao đổi về hướng tích cực hoặc quay lại chủ đề học tập."
-                  },
-                  {
-                        "question": "Một học sinh nhận được tin nhắn trên mạng xã hội thông báo rằng em đã trúng thưởng một chiếc điện thoại. Tin nhắn yêu cầu em cung cấp họ tên, số điện thoại, địa chỉ nhà và mật khẩu tài khoản để nhận thưởng. Em hãy:\na) Nhận xét về tin nhắn trên.\nb) Nêu ít nhất 3 việc em nên làm để bảo vệ bản thân.",
-                        "sampleAnswer": "a) Nhận xét:\n- Có dấu hiệu lừa đảo, giả mạo trúng thưởng.\n- Yêu cầu cung cấp mật khẩu và thông tin cá nhân là nguy hiểm.\n\nb) Các việc nên làm:\n- Không cung cấp mật khẩu, thông tin cá nhân.\n- Không nhấn vào liên kết lạ, không chuyển tiền hoặc làm theo yêu cầu.\n- Chặn/báo cáo tài khoản.\n- Thông báo với cha mẹ, thầy cô hoặc người lớn đáng tin cậy."
-                  },
-                  {
-                        "question": "Em muốn gửi hình ảnh bài tập cho nhóm lớp trong mạng xã hội. Em cần thao tác nào?",
-                        "sampleAnswer": "Mở phần bình luận → Nhấn biểu tượng ảnh → Chọn hình cần gửi."
-                  },
-                  {
-                        "question": "Một lớp học có bảng điểm gồm các cột: Họ tên, điểm Toán, điểm Ngữ văn, điểm Tin học, điểm trung bình. Hãy trình bày cách sử dụng phần mềm bảng tính để tính điểm trung bình của một học sinh và nêu lợi ích của việc sử dụng công thức.",
-                        "sampleAnswer": "- Nhập đầy đủ dữ liệu vào bảng tính.\n- Nhập công thức tính trung bình, ví dụ: =(B2+C2+D2)/3 (hoặc =AVERAGE(B2:D2)).\n- Lợi ích của việc sử dụng công thức: tự động tính toán, giảm sai sót, dễ cập nhật kết quả khi dữ liệu thay đổi."
-                  },
-                  {
-                        "question": "Khi thấy một thông tin lan truyền nhanh trên mạng xã hội, em cần làm gì để kiểm chứng trước khi chia sẻ? Hãy trình bày quy trình ít nhất 4 bước.",
-                        "sampleAnswer": "1. Kiểm tra nguồn tin: Xác định thông tin được đăng từ trang web, cơ quan hay tài khoản nào; ưu tiên nguồn chính thống, đáng tin cậy.\n2. Kiểm tra nội dung: Đọc kỹ thông tin, xem nội dung có rõ ràng, hợp lí hay có dấu hiệu giật gân, sai lệch không.\n3. Đối chiếu thông tin: Tìm kiếm thông tin tương tự trên các trang báo điện tử và nguồn tin chính thống khác để xác minh.\n4. Kiểm tra thời gian: Xem ngày đăng, thời điểm xảy ra sự việc để tránh chia sẻ thông tin cũ hoặc không còn phù hợp.\n5. Đưa ra quyết định: Chỉ chia sẻ khi đã xác minh thông tin chính xác; nếu chưa rõ hoặc sai sự thật thì không chia sẻ và có thể báo cáo nội dung đó."
-                  },
-                  {
-                        "question": "Một học sinh đăng lên mạng xã hội hình ảnh của bạn cùng lớp kèm theo lời bình luận chế giễu khiến bạn đó buồn và bị nhiều người trêu chọc. Em hãy:\na) Nhận xét hành vi của học sinh đăng bài.\nb) Nếu là người chứng kiến sự việc, em sẽ xử lí như thế nào? Nêu ít nhất 3 việc làm.",
-                        "sampleAnswer": "a) Nhận xét:\n- Có thể gây tổn thương tinh thần, ảnh hưởng danh dự và quyền riêng tư của bạn.\n- Hành vi thiếu văn hóa, không tôn trọng người khác.\n\nb) Cách xử lí:\n- Không chia sẻ hoặc bình luận thêm vào bài viết.\n- Khuyên người đăng xóa bài, xin lỗi bạn.\n- Động viên, hỗ trợ bạn bị ảnh hưởng.\n- Báo cáo nội dung vi phạm nếu cần.\n- Thông báo với giáo viên hoặc người lớn đáng tin cậy."
-                  },
-                  {
-                        "question": "Một cửa hàng ghi bảng tính tiền mua hàng gồm các cột: Tên mặt hàng, số lượng, đơn giá, thành tiền. Một khách hàng mua 3 quyển vở, mỗi quyển giá 8.000 đồng và 2 cây bút, mỗi cây giá 5.000 đồng.\na) Nêu công thức tính thành tiền của mỗi mặt hàng.\nb) Nêu công thức tính tổng số tiền khách phải trả và giải thích lợi ích khi sử dụng công thức trong bảng tính.",
-                        "sampleAnswer": "a) Công thức tính thành tiền:\nThành tiền = Số lượng × Đơn giá (ví dụ: =B2*C2).\n\nb) Tổng tiền:\nCông thức: =SUM(D2:D3) hoặc =D2+D3.\nTổng tiền là 34.000 đồng; sử dụng công thức giúp tính nhanh, chính xác và tự động cập nhật khi thay đổi dữ liệu."
-                  },
-                  {
-                        "question": "Khi sử dụng phần mềm bảng tính để quản lí danh sách hoặc bảng tính học tập, em cần lưu ý điều gì để nhập dữ liệu chính xác và tránh lỗi công thức?",
-                        "sampleAnswer": "- Nhập đúng kiểu dữ liệu vào từng ô và kiểm tra kĩ trước khi tính toán.\n- Luôn bắt đầu công thức bằng dấu bằng (=) và dùng đúng địa chỉ ô (như A1, B2) thay vì gõ cứng số khi cần tính toán động.\n- Kiểm tra kỹ vùng dữ liệu khi dùng các hàm như SUM, AVERAGE để tránh tính thiếu hoặc nhầm ô."
-                  }
-            ]
-      };
+      "badge": "ĐỀ CƯƠNG • ĐỊA LÍ 7",
+      "title": "Đề cương Địa lí 7 (2026 - 2027)",
+      "subtitle": "Trung Tâm Tin học Long Vân",
+      "durationMinutes": 60,
+      "mcq": [
+            {
+                  "question": "Các hệ thống sông lớn ở Nam Á là",
+                  "options": [
+                        "Sông Ấn, sông Hằng, sông Mê-Công.",
+                        "Sông Ấn, sông Hằng, sông Trường Giang.",
+                        "Sông Ấn, sông Hằng, sông Ơ-phrat.",
+                        "Sông Ấn, sông Hằng, sông Bra-ma-pút."
+                  ],
+                  "answer": 3,
+                  "explanation": "Đáp án đúng là D: Sông Ấn, sông Hằng, sông Bra-ma-pút."
+            },
+            {
+                  "question": "Miền địa hình nào nằm giữa khu vực Nam Á và Đông Á?",
+                  "options": [
+                        "Hệ thống dãy Hi-ma-lay-a.",
+                        "Sơn nguyên Đê-can.",
+                        "Dãy Gát Đông và Gát Tây.",
+                        "Đồng bằng Ấn Hằng."
+                  ],
+                  "answer": 0,
+                  "explanation": "Đáp án đúng là A: Hệ thống dãy Hi-ma-lay-a."
+            },
+            {
+                  "question": "Khu vực Bắc Á có khí hậu",
+                  "options": [
+                        "Mát mẻ quanh năm.",
+                        "Ẩm ướt.",
+                        "Ôn hòa.",
+                        "Lạnh giá, khắc nghiệt."
+                  ],
+                  "answer": 3,
+                  "explanation": "Đáp án đúng là D: Lạnh giá, khắc nghiệt."
+            },
+            {
+                  "question": "Hoang mạc nào có diện tích lớn nhất thế giới?",
+                  "options": [
+                        "Xa-ha-ra.",
+                        "Gô-bi.",
+                        "Na-mip.",
+                        "Ca-la-ha-ri."
+                  ],
+                  "answer": 0,
+                  "explanation": "Đáp án đúng là A: Xa-ha-ra."
+            },
+            {
+                  "question": "Châu Phi có khí hậu nóng và khô bậc nhất thế giới là do nguyên nhân nào?",
+                  "options": [
+                        "Có nhiều dạng địa hình đa dạng (núi, đồng bằng,…).",
+                        "Đại bộ phận lãnh thổ nằm trong khu vực nội chí tuyến.",
+                        "Có nhiều hoang mạc rộng bậc nhất thế giới (Xa-ha-ra, Na-míp,…).",
+                        "Chịu ảnh hưởng của nhiều loại gió."
+                  ],
+                  "answer": 1,
+                  "explanation": "Đáp án đúng là B: Đại bộ phận lãnh thổ nằm trong khu vực nội chí tuyến."
+            },
+            {
+                  "question": "Châu Phi tiếp giáp với các đại dương nào?",
+                  "options": [
+                        "Thái Bình Dương và Ấn Độ Dương.",
+                        "Đại Tây Dương và Thái Bình Dương.",
+                        "Đại Tây Dương và Ấn Độ Dương.",
+                        "Thái Bình Dương và Đại Tây Dương."
+                  ],
+                  "answer": 2,
+                  "explanation": "Đáp án đúng là C: Đại Tây Dương và Ấn Độ Dương."
+            },
+            {
+                  "question": "Châu Phi ngăn cách với châu Á bởi Biển Đỏ và:",
+                  "options": [
+                        "Địa Trung Hải.",
+                        "Biển Đen",
+                        "Kênh đào Xuyên",
+                        "Kênh đào Panama."
+                  ],
+                  "answer": 2,
+                  "explanation": "Đáp án đúng là C: Kênh đào Xuyên (Kênh đào Xuy-ê)."
+            },
+            {
+                  "question": "Đường bờ biển châu Phi có đặc điểm",
+                  "options": [
+                        "Bị cắt xẻ mạnh, tạo nhiều bán đảo, biển vũng vịnh ăn sâu vào đất liền",
+                        "Đường bờ biển ít bị chia cắt",
+                        "Bị cắt xẻ mạnh, ít bán đảo, biển vũng vịnh ăn sâu vào đất liền",
+                        "Đường bờ biển bị chia cắt mạnh, dạng hình khối rõ rệt"
+                  ],
+                  "answer": 1,
+                  "explanation": "Đáp án đúng là B: Đường bờ biển ít bị chia cắt."
+            },
+            {
+                  "question": "Khu vực Đông Nam Á gồm hai bộ phận nào sau đây?",
+                  "options": [
+                        "Đông Nam Á lục địa và Đông Nam Á hải đảo.",
+                        "Đông Nam Á nội địa và Đông Nam Á ven biển.",
+                        "Đông Nam Á bán đảo và Đông Nam Á đồng bằng.",
+                        "Đông Nam Á nhiệt đới và Đông Nam Á xích đạo."
+                  ],
+                  "answer": 0,
+                  "explanation": "Đáp án đúng là A: Đông Nam Á lục địa và Đông Nam Á hải đảo."
+            },
+            {
+                  "question": "Đại bộ phận khu vực Nam Á có kiểu khí hậu nào sau đây?",
+                  "options": [
+                        "Khí hậu ôn đới lục địa.",
+                        "Khí hậu xích đạo ẩm.",
+                        "Khí hậu nhiệt đới gió mùa.",
+                        "Khí hậu cận nhiệt địa trung hải."
+                  ],
+                  "answer": 2,
+                  "explanation": "Đáp án đúng là C: Khí hậu nhiệt đới gió mùa."
+            },
+            {
+                  "question": "Hai quốc gia: Nhật Bản và Hàn Quốc thuộc khu vực nào của châu Á?",
+                  "options": [
+                        "Đông Á.",
+                        "Đông Nam Á.",
+                        "Nam Á.",
+                        "Bắc Á."
+                  ],
+                  "answer": 0,
+                  "explanation": "Đáp án đúng là A: Đông Á."
+            },
+            {
+                  "question": "Phần đất liền của khu vực Đông Nam Á mang tên gọi là gì?",
+                  "options": [
+                        "Bán đảo Ấn Độ.",
+                        "Bán đảo Trung Ấn.",
+                        "Quần đảo Mã Lai.",
+                        "Sơn nguyên Đê-can."
+                  ],
+                  "answer": 1,
+                  "explanation": "Đáp án đúng là B: Bán đảo Trung Ấn."
+            },
+            {
+                  "question": "Sông Trường Giang và sông Hoàng Hà là hai hệ thống sông lớn thuộc khu vực nào?",
+                  "options": [
+                        "Trung Á.",
+                        "Nam Á.",
+                        "Đông Nam Á.",
+                        "Đông Á."
+                  ],
+                  "answer": 3,
+                  "explanation": "Đáp án đúng là D: Đông Á."
+            },
+            {
+                  "question": "Diện tích của khu vực Nam Á rộng khoảng bao nhiêu triệu km²?",
+                  "options": [
+                        "4,5 triệu km².",
+                        "7 triệu km².",
+                        "9,6 triệu km².",
+                        "11,5 triệu km²."
+                  ],
+                  "answer": 0,
+                  "explanation": "Đáp án đúng là A: 4,5 triệu km²."
+            },
+            {
+                  "question": "Về kích thước, châu Phi là châu lục lớn thứ mấy trên thế giới?",
+                  "options": [
+                        "Thứ nhất",
+                        "Thứ hai",
+                        "Thứ ba",
+                        "Thứ tư"
+                  ],
+                  "answer": 2,
+                  "explanation": "Đáp án đúng là C: Thứ ba."
+            },
+            {
+                  "question": "Đường vĩ tuyến nào chạy qua gần chính giữa, chia lục địa Phi thành hai phần khá cân xứng?",
+                  "options": [
+                        "Xích đạo",
+                        "Chí tuyến Bắc",
+                        "Chí tuyến Nam",
+                        "Vòng cực Bắc"
+                  ],
+                  "answer": 0,
+                  "explanation": "Đáp án đúng là A: Xích đạo."
+            }
+      ],
+      "essay": [
+            {
+                  "question": "1. Đặc điểm địa hình và khoáng sản của châu Phi.",
+                  "sampleAnswer": "Địa hình:\n- Địa hình khá đơn giản. Là một khối cao nguyên khổng lồ với độ cao trung bình khoảng 750 m.\n- Chủ yếu là các sơn nguyên xen các bồn địa thấp.\n- Phía đông được nâng lên mạnh, tạo thành nhiều thung lũng sâu, nhiều hồ dài và hẹp.\n- Rất ít núi cao và đồng bằng thấp.\n\nKhoáng sản:\n- Rất phong phú và đa dạng. Phân bố chủ yếu ở phía bắc và phía nam lục địa.\n- Các khoáng sản quan trọng nhất: đồng, vàng, uranium, kim cương, dầu mỏ…"
+            },
+            {
+                  "question": "2. Đặc điểm sông hồ của châu Phi. Liên hệ ở Tây Ninh có hồ nhân tạo nào?",
+                  "sampleAnswer": "- Mạng lưới sông của châu Phi phân bố không đều, tùy thuộc vào lượng mưa.\n- Sông có nhiều thác ghềnh, giao thông không thuận tiện nhưng có trữ năng thuỷ điện lớn.\n- Châu Phi có nhiều hồ lớn, nhiều hồ được hình thành bởi các đứt gãy như hồ Tan-ga-ni-ca, hồ Tuốc-ca-na…\n- Tây Ninh có hồ nhân tạo: Hồ Dầu Tiếng."
+            },
+            {
+                  "question": "3. Đặc điểm của khí hậu châu Phi.",
+                  "sampleAnswer": "- Có khí hậu khô nóng bậc nhất thế giới, nhiệt độ trung bình năm trên 20°C. Lượng mưa tương đối thấp, phân bố không đều.\n- Các đới khí hậu phân bố gần như đối xứng qua xích đạo.\n- Các đới khí hậu phân bố gần như đối xứng qua Xích đạo, gồm: khí hậu xích đạo, khí hậu cận xích đạo, khí hậu nhiệt đới, khí hậu cận nhiệt."
+            },
+            {
+                  "question": "4. Để bảo vệ các loài động vật hoang dã quý hiếm (như voi, tê giác...) trước nguy cơ tuyệt chủng, các nước châu Phi đã và đang thực hiện những biện pháp nào?",
+                  "sampleAnswer": "- Kiểm soát, tuyên truyền, ban hành các quy định và xây dựng các khu bảo tồn thiên nhiên để bảo vệ môi trường sống.\n- Nghiêm cấm và xử phạt các hành vi săn bắn, mua bán trái phép động vật hoang dã và các sản phẩm từ chúng (ngà voi, sừng tê giác)."
+            },
+            {
+                  "question": "5. Khu vực Đông Á (Đặc điểm địa hình, khí hậu, khoáng sản, sông ngòi, cảnh quan).",
+                  "sampleAnswer": "- Rộng khoảng 11,5 triệu km², gồm phần đất liền và hải đảo. Phần đất liền chiếm hơn 96% diện tích, địa hình đa dạng: phía tây có nhiều hệ thống núi và sơn nguyên cao, các bồn địa rộng lớn; phía đông có nhiều núi trung bình, thấp và đồng bằng rộng. Phần hải đảo có địa hình phần lớn là đồi núi; có nhiều núi lửa, thường xuyên có động đất, sóng thần.\n- Khí hậu:\n  + Phần hải đảo và phía đông phần đất liền có khí hậu gió mùa.\n  + Phía tây phần đất liền (gồm lãnh thổ Mông Cổ và tây Trung Quốc) quanh năm khô hạn.\n- Các khoáng sản chính là: than, dầu mỏ, sắt, thiếc, đồng, man-gan,…\n- Một số sông lớn: Trường Giang, Hoàng Hà,… Các sông có nhiều giá trị, tuy nhiên vào mùa mưa sông hay gây ngập lụt.\n- Phía tây phát triển cảnh quan thảo nguyên, bán hoang mạc và hoang mạc."
+            },
+            {
+                  "question": "6. Khu vực Đông Nam Á (Đặc điểm địa hình, khí hậu, khoáng sản, sông ngòi, rừng).",
+                  "sampleAnswer": "- Diện tích 4,5 triệu km², gồm hai phần: phần đất liền (bán đảo Trung Ấn) và phần hải đảo (quần đảo Mã Lai).\n- Phần đất liền có các dãy núi cao trung bình hướng bắc - nam và đông bắc - tây nam, xen kẽ là các thung lũng, sông cắt xẻ sâu, làm địa hình bị chia cắt mạnh. Đồng bằng phù sa phân bố ở ven biển và hạ lưu các sông.\n- Phần hải đảo có nhiều đồi, núi, ít đồng bằng, nhiều núi lửa hoạt động và thường xảy ra động đất, sóng thần.\n- Phần đất liền có khí hậu nhiệt đới gió mùa; mùa hạ có gió tây nam nóng, ẩm gây mưa nhiều; mùa đông có gió đông bắc khô, lạnh.\n- Phần hải đảo có khí hậu xích đạo quanh năm nóng ẩm, mưa nhiều. Đông Nam Á là khu vực chịu nhiều ảnh hưởng của các cơn bão nhiệt đới.\n- Khoáng sản: dầu mỏ, khí tự nhiên, than đá, sắt, thiếc, đồng,…\n- Mạng lưới sông tương đối dày, các sông chính: Mê Công, Mê Nam, sông Hồng,…\n- Rừng chủ yếu là rừng mưa nhiệt đới, thành phần loài phong phú."
+            }
+      ]
+};
 
     function loadInitialData() {
       try {
@@ -1396,7 +1124,7 @@
               <span class="inline-flex items-center justify-center min-w-[30px] h-7 px-2 rounded-lg bg-sky-100 text-sky-700 font-extrabold text-xs sm:text-sm shrink-0 mt-0.5">
                 ${idx + 1}
               </span>
-              <h3 class="text-base sm:text-[17px] font-bold text-slate-800 leading-snug">
+              <h3 class="text-base sm:text-[17px] font-bold text-slate-800 leading-snug whitespace-pre-line">
                 ${escapeHtml(item.question)}
               </h3>
             </div>
